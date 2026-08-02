@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: var(--bg);
+  --color-brand-card: var(--card);
+  --color-brand-primary: var(--primary);
+  --color-brand-accent: var(--accent);
+  --color-brand-text: var(--text);
+  --color-brand-muted: var(--muted);
+  --color-brand-border: var(--border);
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg: #F8FAFC;          /* slate-50 */
+    --card: #FFFFFF;        /* white */
+    --primary: #3B82F6;     /* blue-500 */
+    --accent: #60A5FA;      /* blue-400 */
+    --text: #0F172A;        /* slate-900 */
+    --muted: #475569;       /* slate-600 */
+    --border: #E2E8F0;      /* slate-200 */
+  }
+
+  .dark {
+    --bg: #0F172A;          /* Motorq Background */
+    --card: #1E293B;        /* Motorq Cards */
+    --primary: #3B82F6;     /* Motorq Primary */
+    --accent: #60A5FA;      /* Motorq Accent */
+    --text: #F8FAFC;        /* Motorq Text */
+    --muted: #94A3B8;       /* slate-400 */
+    --border: #334155;      /* slate-700 */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    @apply antialiased overflow-x-hidden font-sans transition-colors duration-300 selection:bg-brand-primary/30;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Utility classes */
+@layer utilities {
+  .glass-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    @apply transition-colors duration-300;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-primary to-brand-accent;
+  }
+}
